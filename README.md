@@ -1,3 +1,32 @@
+# NexusGame — Game Systems & LiveOps Toolkit (Fork of AnyRPG Core)
+
+> **Recruiter Quick View:** This repository forks [AnyRPG/AnyRPGCore](https://github.com/AnyRPG/AnyRPGCore) (MIT License, copyright © 2019 Michael Day). All upstream runtime internals, `LICENSE`, and Git history are preserved untouched. **Everything authored by Mai Nguyen Binh Tan lives cleanly in the overlay directories listed below.**
+
+## NexusGame Overlay — Personal Contributions (Mai Nguyen Binh Tan)
+
+| Area | Path | What I Built |
+|---|---|---|
+| **Pure C# Core** | `Assets/NexusGame/Core/` | Deterministic `Inventory`, `Health`, `Quest`, `Cooldown` (overflow/NaN-safe), and `ThreatMath` (serial + `Parallel.For`) |
+| **Unity Runtime** | `Assets/NexusGame/Runtime/` | `ArenaController`, `EnemyPool`, `EncounterConfig` (`ScriptableObject`), `KeyboardControls`, opt-in `LiveConfigClient` (public config only; no embedded admin secrets) |
+| **Unity Editor Tools** | `Assets/NexusGame/Editor/` | Arena scene generator, Encounter Editor, Asset Validator, benchmark & Linux build hooks |
+| **Live-Services Backend** | `Backend/` | ASP.NET Core 8 + PostgreSQL 16 API: optimistic-concurrency saves (`revision` CAS), idempotent telemetry (`ON CONFLICT DO NOTHING`), 60 req/min rate limiting, 16 KB body limit, constant-time `X-Nexus-Admin-Key` auth |
+| **Automated Tests & CI** | `Tools/CoreChecks/`, `Assets/NexusGame/Tests/`, `.github/workflows/` | 9 license-free `.NET 8` checks, Docker Compose smoke test, 11 authored Unity tests (EditMode + PlayMode) |
+| **Documentation** | `Docs/NEXUSGAME_*.md` | Architecture, Tech Spec, Mermaid diagrams, Setup, Test Plan/Results, Performance Report, Deployment Guide, RTM, Attribution |
+
+### Verification Status (2026-12-25)
+| Check | Status | Evidence |
+|---|---|---|
+| `.NET 8 CoreChecks` (9 checks) | **PASS (9/9)** | [GitHub Actions](https://github.com/imtarget05/NexusGame/actions/runs/51786749659) |
+| `ASP.NET Core 8 + PostgreSQL 16` Smoke Test | **PASS** | [GitHub Actions](https://github.com/imtarget05/NexusGame/actions/runs/51786749624) (healthy in 2s; `[200, 409]` CAS; `401` auth; telemetry deduplication) |
+| `.NET 8` Benchmark (`ThreatMath.Score`, 4 vCPUs) | **2.52x @ 2M** | `N=50k`: 0.75x (0.688ms vs 0.918ms), `N=500k`: 0.54x (4.009ms vs 7.434ms), `N=2M`: **2.52x** (58.334ms vs 23.135ms) — *.NET 8 benchmark, not Unity Profiler* |
+| Unity EditMode/PlayMode (11 tests), Profiler, Build | **PENDING** | Requires local Unity `6000.3.10f1` Editor + valid license |
+
+- **Full NexusGame Docs:** [Docs/NEXUSGAME_README.md](Docs/NEXUSGAME_README.md) · [Architecture](Docs/NEXUSGAME_ARCHITECTURE.md) · [Test Results](Docs/NEXUSGAME_TEST_RESULTS.md) · [Performance Report](Docs/NEXUSGAME_PERFORMANCE_REPORT.md) · [RTM](Docs/NEXUSGAME_RTM.md)
+
+---
+
+<!-- UPSTREAM ANYRPG CORE README BELOW (UNMODIFIED) -->
+
 # AnyRPG
 
 ## Introduction
