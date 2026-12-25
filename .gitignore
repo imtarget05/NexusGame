@@ -116,3 +116,7 @@ Assets/Settings*
 # VS Code
 .vscode/
 *.slnx
+
+# Keep standalone .NET CoreChecks and Backend project files
+!Tools/CoreChecks/CoreChecks.csproj
+!Backend/NexusGame.Api/NexusGame.Api.csproj

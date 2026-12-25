@@ -1,0 +1,1 @@
+{"name":"NexusGame.Editor","rootNamespace":"NexusGame.Editor","references":["NexusGame.Core","NexusGame.Runtime"],"includePlatforms":["Editor"]}

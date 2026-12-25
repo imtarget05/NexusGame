@@ -1,0 +1,30 @@
+name: NexusGame backend
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['Backend/**','.github/workflows/nexusgame-backend.yml']
+  push:
+    paths: ['Backend/**','.github/workflows/nexusgame-backend.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ci_temp_password_only
+      NEXUS_ADMIN_KEY: ci_ephemeral_key_not_for_production_0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f Backend/compose.yaml up -d --build
+      - name: Wait for health
+        run: |
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:8080/health; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: python3 Backend/smoke_test.py
+      - if: always()
+        run: docker compose -f Backend/compose.yaml logs --no-color
+      - if: always()
+        run: docker compose -f Backend/compose.yaml down -v
